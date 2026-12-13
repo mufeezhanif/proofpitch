@@ -8,9 +8,10 @@ import { EvidenceCard } from "./EvidenceCard";
 import { PitchComposer } from "./PitchComposer";
 import { ScoreBar } from "./ScoreBar";
 import { Thread } from "./Thread";
+import { TrackPanel } from "./TrackPanel";
 import { Turnaround } from "./Turnaround";
 
-export function LeadView({ lead, onBack }: { lead: Lead; onBack: () => void }) {
+export function LeadView({ lead, onBack, market, href }: { lead: Lead; onBack: () => void; market: string; href: string }) {
   const paragraphs = lead.pitch?.paragraphs ?? [];
   const firstUse = (id: string) => paragraphs.findIndex((p) => p.cites.includes(id));
   const [link, setLink] = useState<{ ev: string; p: number } | null>(() => {
@@ -54,7 +55,7 @@ export function LeadView({ lead, onBack }: { lead: Lead; onBack: () => void }) {
           </div>
           <h1 className="mt-5 font-display text-[34px] font-medium leading-[1.08] tracking-[-0.03em] text-balance sm:text-[44px]">{lead.headline}</h1>
         </div>
-        <ScoreBar evidence={lead.evidence} score={lead.score} onPick={reveal} />
+        <div className="flex w-full max-w-[400px] flex-col gap-5"><ScoreBar evidence={lead.evidence} score={lead.score} onPick={reveal} /><TrackPanel lead={lead} market={market} link={href} /></div>
       </header>
 
       <div ref={board} className="relative mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">

@@ -53,7 +53,7 @@ export function RunScreen() {
       <main className="min-w-0 flex-1">
         {sample && <p className="border-b border-line bg-fix-soft px-4 py-2 text-center text-[13px] text-fix">Sample data. These businesses and reviews are invented, and nothing is being fetched. <Link href="/" className="font-medium underline">Run a live search</Link></p>}
         {lead ? (
-          <LeadView key={lead.id} lead={lead} onBack={() => open()} />
+          <LeadView key={lead.id} lead={lead} onBack={() => open()} market={label} href={`/run?${query}&lead=${encodeURIComponent(lead.id)}`} />
         ) : (
           <div className="xl:flex">
             <section className="min-w-0 flex-1">

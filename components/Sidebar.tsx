@@ -1,6 +1,6 @@
 "use client";
 
-import { Clock, FlaskConical, Plus } from "lucide-react";
+import { Clock, FlaskConical, KanbanSquare, Plus } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { savedRuns, type SavedRun } from "@/lib/use-run";
@@ -16,6 +16,7 @@ export function Sidebar({ query, refresh }: { query: string; refresh: string }) 
       <div className="lg:px-1.5"><Logo /></div>
       <Link href="/" className="ml-auto flex min-h-11 items-center gap-2 rounded-lg border border-line-2 bg-white px-3 text-sm font-medium hover:bg-hover lg:ml-0"><Plus size={16} aria-hidden /> New search</Link>
       <div className="hidden lg:block">
+        <Link href="/pipeline" aria-current={query === "pipeline" ? "page" : undefined} className={`${item(query === "pipeline")} mt-2`}><KanbanSquare size={15} aria-hidden className="text-muted" /> Pipeline</Link>
         <p className="px-2.5 pb-1 pt-3 text-xs font-medium text-muted">Your runs</p>
         {runs.map((r) => (
           <Link key={r.query} href={`/run?${r.query}`} aria-current={r.query === query ? "page" : undefined} className={item(r.query === query)}><Clock size={15} aria-hidden className="shrink-0 text-muted" /><span className="truncate">{r.label}</span></Link>

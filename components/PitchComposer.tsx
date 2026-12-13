@@ -2,6 +2,7 @@
 
 import { Check, Copy, Mail, Pencil } from "lucide-react";
 import { useState } from "react";
+import { followUpEmail } from "@/lib/pipeline-store";
 import type { Lead, Pitch } from "@/lib/types";
 
 export function PitchComposer({ lead, pitch, activeParagraph, onCite }: { lead: Lead; pitch: Pitch; activeParagraph?: number; onCite: (id: string, paragraph: number) => void }) {
@@ -10,6 +11,7 @@ export function PitchComposer({ lead, pitch, activeParagraph, onCite }: { lead: 
   const [editing, setEditing] = useState(false);
   const [edited, setEdited] = useState(false);
   const [copied, setCopied] = useState(false);
+  function followUp() { const f = followUpEmail(lead); setSubject(f.subject); setDraft(f.body); setEdited(true); setEditing(false); }
 
   const gmail = `https://mail.google.com/mail/?${new URLSearchParams({ view: "cm", to: lead.email ?? "", su: subject, body: draft })}`;
 
@@ -56,6 +58,7 @@ export function PitchComposer({ lead, pitch, activeParagraph, onCite }: { lead: 
       <footer className="flex flex-wrap items-center gap-2 border-t border-line p-3">
         <a href={gmail} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-2 rounded-lg bg-ink px-4 text-sm font-medium text-white hover:bg-black"><Mail size={16} aria-hidden /> Open in Gmail</a>
         <button onClick={copy} className={quiet}><Copy size={15} aria-hidden /> <span aria-live="polite">{copied ? "Copied" : "Copy"}</span></button>
+        <button onClick={followUp} className={quiet}>Write follow-up</button>
         <p className="ml-auto px-2 text-[13px] text-muted">You review it. You send it.</p>
       </footer>
     </section>
