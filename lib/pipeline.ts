@@ -51,7 +51,8 @@ async function findComplaints({ api, input, emit, signal }: Ctx): Promise<Lead[]
       for (const c of kept) {
         const key = slug(c.business);
         const group = grouped.get(key) ?? { name: c.business, list: [] };
-        if (!group.list.some((x) => x.quote === c.quote)) group.list.push(c);
+        const q = c.quote.toLowerCase();
+        if (!group.list.some((x) => x.quote.toLowerCase().includes(q) || q.includes(x.quote.toLowerCase()))) group.list.push(c);
         grouped.set(key, group);
       }
       emit({ type: "log", tool: "CHECK", text: `${plural(kept.length, "complaint")} you can fix, checked word for word`, removed });

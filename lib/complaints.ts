@@ -6,12 +6,12 @@ import { domainOf } from "./signals.ts";
 import type { Evidence, RunInput } from "./types.ts";
 import { isTooOld, isVerbatim } from "./verify.ts";
 
-export const REVIEW_SITES = ["yelp.com", "birdeye.com", "bbb.org", "healthgrades.com", "trustpilot.com", "tripadvisor.com"];
+export const REVIEW_SITES = ["yelp.com", "birdeye.com", "bbb.org", "healthgrades.com", "trustpilot.com", "tripadvisor.com", "marham.pk", "oladoc.com", "facebook.com", "reddit.com"];
 export const SOCIAL_SITES = ["reddit.com", "facebook.com", "instagram.com", "nextdoor.com"];
 
 const NAMES: Record<string, string> = {
   yelp: "Yelp", healthgrades: "Healthgrades", reddit: "Reddit", facebook: "Facebook", instagram: "Instagram",
-  trustpilot: "Trustpilot", bbb: "BBB", tripadvisor: "Tripadvisor", birdeye: "Birdeye", nextdoor: "Nextdoor",
+  trustpilot: "Trustpilot", marham: "Marham", oladoc: "Oladoc", bbb: "BBB", tripadvisor: "Tripadvisor", birdeye: "Birdeye", nextdoor: "Nextdoor",
 };
 export const siteName = (url: string) => {
   const d = domainOf(url) ?? "";
