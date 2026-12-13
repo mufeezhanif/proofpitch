@@ -1,5 +1,7 @@
 # ProofPitch
 
+**Live app: https://proofpitch-bay.vercel.app**
+
 **Bad reviews are your best leads.** ProofPitch is an AI agent for freelancers and small agencies. It finds local businesses whose customers are complaining about something you can fix, then writes the email with the proof attached.
 
 ## The problem

@@ -12,3 +12,7 @@ next-env.d.ts
 
 # Event material, not part of the app
 *.pdf
+
+.vercel
+.env*
+!.env.example
