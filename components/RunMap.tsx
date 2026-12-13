@@ -3,7 +3,7 @@ import { COMPLAINT_SEARCHES, CREDITS_PER_RUN, DEEP_LIMIT, LOOKUP_LIMIT } from "@
 interface Stage { title: string; body: string; calls: { n: number; label: string; big?: boolean }[] }
 
 const STAGES: Stage[] = [
-  { title: "Find the complaints", body: "Searches Yelp, Birdeye, BBB and others for the exact problem you solve.", calls: [{ n: COMPLAINT_SEARCHES, label: "Olostep searches", big: true }] },
+  { title: "Find the complaints", body: "Searches Yelp, Oladoc, Marham, Tripadvisor and others for the exact problem you solve.", calls: [{ n: COMPLAINT_SEARCHES, label: "Olostep searches", big: true }] },
   { title: "Find the business", body: "Confirms each one on Google Maps, skips national chains, then checks its website.", calls: [{ n: LOOKUP_LIMIT, label: "Google Maps lookups" }, { n: LOOKUP_LIMIT, label: "website scrapes" }] },
   { title: "Look for a pattern", body: "Searches Reddit, Facebook, Instagram and more review sites for the same pain.", calls: [{ n: DEEP_LIMIT, label: "Olostep searches", big: true }] },
   { title: "Write and check", body: "Deletes any paragraph with a quote, number or source that isn’t in the evidence.", calls: [] },

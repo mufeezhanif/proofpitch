@@ -21,7 +21,7 @@ export function RunScreen() {
   const sample = params.has("sample");
 
   const { input, query, label } = useMemo(() => {
-    if (sample) return { input: null, query: "sample=1", label: "Dentists in Austin, TX" };
+    if (sample) return { input: null, query: "sample=1", label: "Dental clinics in Lahore" };
     const service = (params.get("service") ?? "website") as ServiceId;
     const companyUrl = params.get("company") ?? undefined;
     const i: RunInput = { service: service in PRESETS ? service : "website", niche: params.get("niche") ?? "", city: params.get("city") ?? "", companyUrl };

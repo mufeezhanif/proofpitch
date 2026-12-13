@@ -8,7 +8,7 @@ import type { ServiceId } from "@/lib/types";
 
 const EXAMPLES: { service: ServiceId; niche: string; city: string }[] = [
   { service: "chatbot", niche: "auto repair shops", city: "Austin, TX" },
-  { service: "booking", niche: "dentists", city: "Austin, TX" },
+  { service: "booking", niche: "dental clinics", city: "Lahore" },
   { service: "website", niche: "restaurants", city: "Leeds" },
 ];
 

@@ -19,7 +19,7 @@ You fill in one sentence: *I sell **AI chat assistants** to **auto repair shops*
 | 3. Look for a pattern | Searches Reddit, Facebook, Instagram and more review sites for the same pain |
 | 4. Write the pitch | Writes a three-week fix plan and a short email. You review it and send it yourself |
 
-A run takes roughly 20 to 80 seconds and about 130 Olostep credits.
+It works outside the US too: a run for dental clinics in Lahore found real patient complaints on Oladoc. A run takes roughly 20 to 80 seconds and about 130 Olostep credits.
 
 ## How Olostep is used
 
@@ -27,7 +27,7 @@ Olostep is the only source of web data. Without it the agent has nothing to say.
 
 | Olostep feature | Where | Why |
 | --- | --- | --- |
-| **Search** (`/v1/searches`) with `include_domains` | Steps 1 and 3 | Finds complaints on Yelp, Birdeye, BBB, Healthgrades, Trustpilot, Tripadvisor, Reddit, Facebook, Instagram and Nextdoor |
+| **Search** (`/v1/searches`) with `include_domains` | Steps 1 and 3 | Finds complaints on Yelp, Birdeye, BBB, Healthgrades, Trustpilot, Tripadvisor, Oladoc, Marham, Reddit, Facebook, Instagram and Nextdoor |
 | **Scrape with the `@olostep/google-maps` parser** (`/v1/scrapes`) | Step 2 | Turns a business name into a confirmed address, phone, website, rating and booking link |
 | **Scrape with HTML and Markdown** (`/v1/scrapes`) | Step 2 | Reads the page source to check for booking, chat, phone layout, contact options and search basics, and finds a public email |
 
